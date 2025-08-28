@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Form Step06</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./form.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Book 관리</h1>
+
+    <!-- 에러 / 성공 메시지 영역 -->
+    <div id="message" aria-live="polite"></div>
+
+    <!-- Book 입력 폼 -->
+    <form id="bookForm" novalidate>
+      <div class="grid">
+        <label>
+          제목 <span class="req">*</span>
+          <input type="text" id="title" name="title" placeholder="예) 이펙티브 자바" required />
+        </label>
+
+        <label>
+          저자 <span class="req">*</span>
+          <input type="text" id="author" name="author" placeholder="예) 조슈아 블로크" required />
+        </label>
+
+        <label>
+          가격(원)
+          <input type="number" id="price" name="price" min="0" step="100" placeholder="예) 32000" />
+        </label>
+
+        <label>
+          ISBN
+          <input type="text" id="isbn" name="isbn" placeholder="예) 978-89-..." />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submitButton">등록</button>
+        <button type="button" id="cancelButton" class="secondary">취소</button>
+      </div>
+    </form>
+
+    <hr />
+
+    <!-- Book 목록 -->
+    <section>
+      <header class="list-header">
+        <h2>Book 목록</h2>
+        <button type="button" id="resetButton" class="danger ghost">전체 삭제(데모)</button>
+      </header>
+      <table class="table" id="bookTable" aria-describedby="bookTableCaption">
+        <caption id="bookTableCaption" class="sr-only">등록된 도서 목록</caption>
+        <thead>
+          <tr>
+            <th style="width: 4rem;">ID</th>
+            <th>제목</th>
+            <th>저자</th>
+            <th style="width: 8rem;">가격</th>
+            <th>ISBN</th>
+            <th style="width: 10rem;">관리</th>
+          </tr>
+        </thead>
+        <tbody id="bookTbody">
+          <!-- 자바스크립트로 렌더링 -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="./form.js"></script>
+</body>
+</html>
